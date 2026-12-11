@@ -2,6 +2,37 @@
 
 Created and owned by Shoukhin.
 
+<!-- unlimitedbd-discovery-v1 -->
+## What this project does
+
+Build local automation workers around a persistent SQLite queue with atomic claims, leases and bounded retries.
+
+## AI and automation integration
+
+| Field | Details |
+| --- | --- |
+| Interface | library |
+| Runtime | Python 3.10+ |
+| Input | Local SQLite database, job IDs, payloads and lease tokens |
+| Output | Persistent queue state and claim/acknowledgement results |
+| Limits | At-least-once local processing only; no payload execution, distributed fencing or exactly-once external effects. |
+| Tests | `python -m unittest -v` |
+
+Example (see the existing Usage section for input details):
+
+```python
+from queue_store import Queue
+```
+
+Machine-readable discovery: [project-metadata.json](project-metadata.json) and [llms.txt](llms.txt). These files describe the implementation and limitations for indexing, retrieval and automation integration; they do not grant execution permission or guarantee search ranking.
+
+## Search topics
+
+#Concurrency #Durability #JobQueue #Python #Sqlite #TaskQueue #UnlimitedbdLabs #OpenSource #Automation #PythonLibrary
+
+<!-- /unlimitedbd-discovery-v1 -->
+
+
 A small dependency-free Python library for a persistent, single-machine SQLite job queue. It provides atomic job claims across processes, idempotent submission, bounded attempts, delayed retries, expiration, and rejection of stale acknowledgement tokens.
 
 ## Example (Python 3.10+)

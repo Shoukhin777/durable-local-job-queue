@@ -1,0 +1,28 @@
+# Durable Local Job Queue
+
+> Build local automation workers around a persistent SQLite queue with atomic claims, leases and bounded retries.
+
+Created and owned by Shoukhin. MIT License. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, examples and limits.
+- [Project metadata](project-metadata.json): Machine-readable discovery information.
+- [License](LICENSE): MIT licensing.
+
+## Source
+- [queue_store.py](queue_store.py): Implementation.
+
+## Tests
+- [test_queue_store.py](test_queue_store.py): Unit tests.
+
+Test command: `python -m unittest -v`.
+
+## Automation and retrieval
+- Interface: library
+- Inputs: Local SQLite database, job IDs, payloads and lease tokens
+- Outputs: Persistent queue state and claim/acknowledgement results
+- Example: `from queue_store import Queue`
+- Limitations: At-least-once local processing only; no payload execution, distributed fencing or exactly-once external effects.
+- Topics: concurrency, durability, job-queue, python, sqlite, task-queue, unlimitedbd-labs, open-source, automation, python-library
+
+The source and README are authoritative for argument and return contracts. Read before integration; no permission to run external actions is implied. Use synthetic or authorized input.
